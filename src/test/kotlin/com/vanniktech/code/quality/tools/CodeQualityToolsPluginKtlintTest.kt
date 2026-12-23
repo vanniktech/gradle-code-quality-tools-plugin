@@ -83,6 +83,13 @@ class CodeQualityToolsPluginKtlintTest {
       .hasKotlinFile("script.kts", "fun foo(param: Int) = param * param\n")
   }
 
+  @Test fun version2() {
+    Roboter(testProjectDir, version = "2.0.0")
+      .withKotlinFile("script.kts", "fun foo(param : Int) = param * param\n")
+      .succeeds(taskToRun = "ktlintFormat")
+      .hasKotlinFile("script.kts", "fun foo(param: Int) = param * param\n")
+  }
+
   @Test fun disabled() {
     Roboter(testProjectDir, enabled = false)
       .withKotlinFile("src/main/kotlin/com/vanniktech/test/Foo.kt", "fun foo( ) = Unit")

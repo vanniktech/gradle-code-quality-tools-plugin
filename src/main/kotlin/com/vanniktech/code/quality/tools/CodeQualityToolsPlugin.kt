@@ -21,6 +21,7 @@ import org.gradle.api.plugins.quality.PmdPlugin
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import java.lang.module.ModuleDescriptor.Version
 
 const val GROUP_VERIFICATION = "verification"
 
@@ -231,6 +232,17 @@ fun Project.addKtlint(rootProject: Project, extension: CodeQualityToolsPluginExt
   if (isNotIgnored && isEnabled && isKtlintSupported) {
     val ktlint = "ktlint"
 
+    val ktlintVersion = extension.ktlint.toolVersion
+    val group = when {
+      Version.parse(ktlintVersion) < Version.parse("2.0.0") -> "com.pinterest.ktlint"
+      else -> "io.github.ktlint.core"
+    }
+
+    val mainClass = when {
+      Version.parse(ktlintVersion) < Version.parse("2.0.0") -> "com.pinterest.ktlint.Main"
+      else -> "io.github.ktlint.core.Main"
+    }
+
     val ktlintConfiguration = configurations.create(ktlint) { configuration ->
       configuration.attributes {
         it.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.javaObjectType, Usage.JAVA_RUNTIME))
@@ -239,12 +251,13 @@ fun Project.addKtlint(rootProject: Project, extension: CodeQualityToolsPluginExt
       configuration.isCanBeConsumed = false
 
       configuration.defaultDependencies {
-        it.add(dependencies.create("com.pinterest.ktlint:ktlint-cli:${extension.ktlint.toolVersion}"))
+        it.add(dependencies.create("$group:ktlint-cli:$ktlintVersion"))
       }
     }
 
     tasks.register(ktlint, KtLintTask::class.java) { task ->
       task.version = extension.ktlint.toolVersion
+      task.mainClass = mainClass
       task.classpath.from(ktlintConfiguration)
       task.outputDirectory = layout.buildDirectory.dir("reports/ktlint/")
       task.inputs.files(kotlinFiles(), rootProject.editorconfigFile())
@@ -252,6 +265,7 @@ fun Project.addKtlint(rootProject: Project, extension: CodeQualityToolsPluginExt
 
     tasks.register("ktlintFormat", KtLintFormatTask::class.java) { task ->
       task.version = extension.ktlint.toolVersion
+      task.mainClass = mainClass
       task.classpath.from(ktlintConfiguration)
       task.outputDirectory = layout.buildDirectory.dir("reports/ktlint/")
       task.inputs.files(kotlinFiles(), rootProject.editorconfigFile())
