@@ -13,7 +13,7 @@ buildscript {
 
   dependencies {
     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
-    classpath 'com.vanniktech:gradle-code-quality-tools-plugin:0.25.0'
+    classpath 'com.vanniktech:gradle-code-quality-tools-plugin:0.26.0'
     classpath 'com.vanniktech:gradle-maven-publish-plugin:0.37.0'
   }
 }
@@ -30,7 +30,7 @@ validatePlugins {
 
 codeQualityTools {
   ktlint {
-    toolVersion = '1.8.0'
+    toolVersion = '2.0.0'
   }
   pmd {
     enabled = false
