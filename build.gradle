@@ -72,7 +72,7 @@ tasks.getByName('pluginUnderTestMetadata').getPluginClasspath().from(configurati
 
 dependencies {
   api gradleApi()
-  api 'de.aaschmid:gradle-cpd-plugin:3.5'
+  api 'de.aaschmid:gradle-cpd-plugin:4.0'
 
   compileOnly "com.android.tools.build:gradle-api:$androidGradlePluginVersion"
   compileOnly "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
