@@ -32,12 +32,11 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
   }
 
   private fun assertLint(project: Project) {
-    assertEquals(true, project.lintOptions.isWarningsAsErrors)
-    assertEquals(true, project.lintOptions.isAbortOnError)
-    assertEquals(true, project.lintOptions.textReport)
-    assertEquals(null, project.lintOptions.textOutput)
-    assertEquals(false, project.lintOptions.isCheckAllWarnings)
-    assertEquals(null, project.lintOptions.baselineFile)
+    assertEquals(true, project.lintOptions.warningsAsErrors)
+    assertEquals(true, project.lintOptions.abortOnError)
+    assertEquals(true, project.lintOptions.printTextReport)
+    assertEquals(false, project.lintOptions.checkAllWarnings)
+    assertEquals(null, project.lintOptions.baseline)
 
     assertEquals(true, taskDependsOn(project.check, "lint"))
   }
@@ -54,30 +53,28 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.baselineFileName = "baseline.xml"
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(false, androidAppProject.lintOptions.isWarningsAsErrors)
-    assertEquals(false, androidAppProject.lintOptions.isAbortOnError)
-    assertEquals(true, androidAppProject.lintOptions.isCheckAllWarnings)
-    assertEquals(false, androidAppProject.lintOptions.textReport)
-    assertEquals(true, androidAppProject.lintOptions.isAbsolutePaths)
+    assertEquals(false, androidAppProject.lintOptions.warningsAsErrors)
+    assertEquals(false, androidAppProject.lintOptions.abortOnError)
+    assertEquals(true, androidAppProject.lintOptions.checkAllWarnings)
+    assertEquals(false, androidAppProject.lintOptions.printTextReport)
+    assertEquals(true, androidAppProject.lintOptions.absolutePaths)
     assertEquals(null, androidAppProject.lintOptions.lintConfig)
-    assertEquals(false, androidAppProject.lintOptions.isCheckReleaseBuilds)
-    assertEquals(true, androidAppProject.lintOptions.isCheckTestSources)
-    assertEquals(false, androidAppProject.lintOptions.isCheckDependencies)
-    assertEquals(androidAppProject.file("baseline.xml"), androidAppProject.lintOptions.baselineFile)
-    assertEquals(null, androidAppProject.lintOptions.textOutput)
+    assertEquals(false, androidAppProject.lintOptions.checkReleaseBuilds)
+    assertEquals(true, androidAppProject.lintOptions.checkTestSources)
+    assertEquals(false, androidAppProject.lintOptions.checkDependencies)
+    assertEquals(androidAppProject.file("baseline.xml"), androidAppProject.lintOptions.baseline)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(false, androidLibraryProject.lintOptions.isWarningsAsErrors)
-    assertEquals(false, androidLibraryProject.lintOptions.isAbortOnError)
-    assertEquals(true, androidLibraryProject.lintOptions.isCheckAllWarnings)
-    assertEquals(false, androidLibraryProject.lintOptions.textReport)
-    assertEquals(true, androidLibraryProject.lintOptions.isAbsolutePaths)
+    assertEquals(false, androidLibraryProject.lintOptions.warningsAsErrors)
+    assertEquals(false, androidLibraryProject.lintOptions.abortOnError)
+    assertEquals(true, androidLibraryProject.lintOptions.checkAllWarnings)
+    assertEquals(false, androidLibraryProject.lintOptions.printTextReport)
+    assertEquals(true, androidLibraryProject.lintOptions.absolutePaths)
     assertEquals(null, androidLibraryProject.lintOptions.lintConfig)
-    assertEquals(false, androidLibraryProject.lintOptions.isCheckReleaseBuilds)
-    assertEquals(true, androidLibraryProject.lintOptions.isCheckTestSources)
-    assertEquals(false, androidLibraryProject.lintOptions.isCheckDependencies)
-    assertEquals(androidLibraryProject.file("baseline.xml"), androidLibraryProject.lintOptions.baselineFile)
-    assertEquals(null, androidLibraryProject.lintOptions.textOutput)
+    assertEquals(false, androidLibraryProject.lintOptions.checkReleaseBuilds)
+    assertEquals(true, androidLibraryProject.lintOptions.checkTestSources)
+    assertEquals(false, androidLibraryProject.lintOptions.checkDependencies)
+    assertEquals(androidLibraryProject.file("baseline.xml"), androidLibraryProject.lintOptions.baseline)
   }
 
   @Test fun configurationsWhenNotFailEarly() {
@@ -88,12 +85,12 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.warningsAsErrors = true
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(true, androidAppProject.lintOptions.isAbortOnError)
-    assertEquals(true, androidAppProject.lintOptions.isWarningsAsErrors)
+    assertEquals(true, androidAppProject.lintOptions.abortOnError)
+    assertEquals(true, androidAppProject.lintOptions.warningsAsErrors)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(true, androidLibraryProject.lintOptions.isAbortOnError)
-    assertEquals(true, androidLibraryProject.lintOptions.isWarningsAsErrors)
+    assertEquals(true, androidLibraryProject.lintOptions.abortOnError)
+    assertEquals(true, androidLibraryProject.lintOptions.warningsAsErrors)
   }
 
   @Test fun checkAllWarnings() {
@@ -103,10 +100,10 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.checkAllWarnings = true
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(true, androidAppProject.lintOptions.isCheckAllWarnings)
+    assertEquals(true, androidAppProject.lintOptions.checkAllWarnings)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(true, androidLibraryProject.lintOptions.isCheckAllWarnings)
+    assertEquals(true, androidLibraryProject.lintOptions.checkAllWarnings)
   }
 
   @Test fun absolutePaths() {
@@ -114,10 +111,10 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.absolutePaths = false
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(false, androidAppProject.lintOptions.isAbsolutePaths)
+    assertEquals(false, androidAppProject.lintOptions.absolutePaths)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(false, androidLibraryProject.lintOptions.isAbsolutePaths)
+    assertEquals(false, androidLibraryProject.lintOptions.absolutePaths)
   }
 
   @Test fun checkReleaseBuilds() {
@@ -125,10 +122,10 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.checkReleaseBuilds = true
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(true, androidAppProject.lintOptions.isCheckReleaseBuilds)
+    assertEquals(true, androidAppProject.lintOptions.checkReleaseBuilds)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(true, androidLibraryProject.lintOptions.isCheckReleaseBuilds)
+    assertEquals(true, androidLibraryProject.lintOptions.checkReleaseBuilds)
   }
 
   @Test fun checkTestSources() {
@@ -136,10 +133,10 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.checkTestSources = false
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(false, androidAppProject.lintOptions.isCheckTestSources)
+    assertEquals(false, androidAppProject.lintOptions.checkTestSources)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(false, androidLibraryProject.lintOptions.isCheckTestSources)
+    assertEquals(false, androidLibraryProject.lintOptions.checkTestSources)
   }
 
   @Test fun checkDependencies() {
@@ -147,10 +144,10 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.lint.checkDependencies = true
 
     assertEquals(true, androidAppProject.addLint(extension))
-    assertEquals(true, androidAppProject.lintOptions.isCheckDependencies)
+    assertEquals(true, androidAppProject.lintOptions.checkDependencies)
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(true, androidLibraryProject.lintOptions.isCheckDependencies)
+    assertEquals(true, androidLibraryProject.lintOptions.checkDependencies)
   }
 
   @Test fun lintConfigFile() {
@@ -170,8 +167,8 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
     extension.failEarly = false
 
     assertEquals(true, androidLibraryProject.addLint(extension))
-    assertEquals(false, androidLibraryProject.lintOptions.isWarningsAsErrors)
-    assertEquals(false, androidLibraryProject.lintOptions.isAbortOnError)
+    assertEquals(false, androidLibraryProject.lintOptions.warningsAsErrors)
+    assertEquals(false, androidLibraryProject.lintOptions.abortOnError)
   }
 
   @Test fun enabled() {

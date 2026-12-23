@@ -197,7 +197,7 @@ fun Project.addLint(extension: CodeQualityToolsPluginExtension): Boolean {
       }
 
       extension.lint.textReport?.let {
-        lintOptions.textReport = it
+        lintOptions.printTextReport = it
       }
 
       tasks.named(CHECK_TASK_NAME).configure { it.dependsOn("lint") }

@@ -1,5 +1,6 @@
 package com.vanniktech.code.quality.tools
 
+import com.android.build.api.dsl.CommonExtension
 import com.android.build.gradle.BaseExtension
 import de.aaschmid.gradle.plugins.cpd.Cpd
 import de.aaschmid.gradle.plugins.cpd.CpdExtension
@@ -23,6 +24,6 @@ val Project.checkstyleTask get() = tasks.getByName("checkstyle") as Checkstyle
 val Project.pmd get() = extensions.getByType(PmdExtension::class.java)
 val Project.pmdTask get() = tasks.getByName("pmd") as Pmd
 
-val Project.lintOptions get() = extensions.getByType(BaseExtension::class.java).lintOptions
+val Project.lintOptions get() = extensions.getByType(CommonExtension::class.java).lint
 
 val Project.check get() = tasks.getByName("check")

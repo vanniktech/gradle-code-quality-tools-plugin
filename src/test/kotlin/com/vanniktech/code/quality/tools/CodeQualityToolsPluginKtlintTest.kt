@@ -26,7 +26,7 @@ class CodeQualityToolsPluginKtlintTest {
         """.trimMargin(),
       )
       .withKotlinFile("src/main/kotlin/com/vanniktech/test/Foo.kt", "fun foo(param: Int) = param * param")
-      .fails(containsMessage = "/src/main/kotlin/com/vanniktech/test/Foo.kt:1:1: File must end with a newline (\\n)")
+      .fails(containsMessage = "/src/main/kotlin/com/vanniktech/test/Foo.kt:1:35: File must end with a newline (\\n) (standard:final-newline)")
   }
 
   @Test fun autoFormat() {
@@ -105,7 +105,7 @@ class CodeQualityToolsPluginKtlintTest {
   class Roboter(
     private val directory: TemporaryFolder,
     enabled: Boolean = true,
-    version: String = "1.0.1",
+    version: String = "1.8.0",
   ) {
     init {
       directory.newFile("build.gradle").writeText(
@@ -130,7 +130,7 @@ class CodeQualityToolsPluginKtlintTest {
           |}
           |
           |dependencies {
-          |  implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.3.41'
+          |  implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
           |}
           |
         """.trimMargin(),
@@ -171,6 +171,10 @@ class CodeQualityToolsPluginKtlintTest {
       assertEquals(null, run(taskToRun).buildAndFail().task(":$taskToRun"))
     }
 
-    private fun run(taskToRun: String) = GradleRunner.create().withPluginClasspath().withProjectDir(directory.root).withArguments(taskToRun)
+    private fun run(taskToRun: String) = GradleRunner.create()
+      .withPluginClasspath()
+      .withProjectDir(directory.root)
+      .withArguments(taskToRun, "--info", "--stacktrace")
+      .forwardOutput()
   }
 }
