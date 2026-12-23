@@ -4,6 +4,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.Directory
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Classpath
@@ -19,6 +20,7 @@ import javax.inject.Inject
 
 @CacheableTask abstract class KtLintFormatTask : DefaultTask() {
   @Input lateinit var version: String
+  @Input lateinit var mainClass: String
   @get:Classpath abstract val classpath: ConfigurableFileCollection
   @OutputDirectory lateinit var outputDirectory: Provider<Directory>
 
@@ -33,6 +35,7 @@ import javax.inject.Inject
     val queue = workerExecutor.noIsolation()
 
     queue.submit(KtLintFormatWorker::class.java) {
+      it.mainClass.set(mainClass)
       it.classpath.from(classpath)
       it.outputDirectory.set(outputDirectory.get())
     }
@@ -40,6 +43,7 @@ import javax.inject.Inject
 }
 
 internal interface KtLintFormatParameters : WorkParameters {
+  val mainClass: Property<String>
   val classpath: ConfigurableFileCollection
   val outputDirectory: DirectoryProperty
 }
@@ -49,7 +53,7 @@ internal abstract class KtLintFormatWorker @Inject internal constructor(
 ) : WorkAction<KtLintFormatParameters> {
   override fun execute() {
     execOperations.javaexec { task ->
-      task.mainClass.set("com.pinterest.ktlint.Main")
+      task.mainClass.set(parameters.mainClass)
       task.classpath = parameters.classpath
 
       // Required for JDK 16 or later.
