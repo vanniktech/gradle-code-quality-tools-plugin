@@ -76,6 +76,10 @@ class CodeQualityToolsPluginKotlinTest {
       assertEquals(true, buildResult.output.contains(containsMessage))
     }
 
-    private fun run(taskToRun: String) = GradleRunner.create().withPluginClasspath().withProjectDir(directory.root).withArguments(taskToRun)
+    private fun run(taskToRun: String) = GradleRunner.create()
+      .withPluginClasspath()
+      .withProjectDir(directory.root)
+      .withArguments(taskToRun, "--info", "--stacktrace")
+      .forwardOutput()
   }
 }
