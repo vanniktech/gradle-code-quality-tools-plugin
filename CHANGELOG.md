@@ -1,7 +1,10 @@
 # Change Log
 
-Version 0.26.0 *(In development)*
----------------------------------
+Version 0.26.0 *(2026-12-23)*
+-----------------------------
+
+- Technical: Upgrade to use Kotlin 2.5.0 & AGP 9.5.1 [\#399](https://github.com/vanniktech/gradle-code-quality-tools-plugin/pull/399) ([vanniktech](https://github.com/vanniktech))
+- API: Support ktlint 2.0.0 [\#398](https://github.com/vanniktech/gradle-code-quality-tools-plugin/pull/398) ([vanniktech](https://github.com/vanniktech))
 
 Version 0.25.0 *(2026-01-12)*
 -----------------------------
