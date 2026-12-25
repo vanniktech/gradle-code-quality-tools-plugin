@@ -1,5 +1,6 @@
 package com.vanniktech.code.quality.tools
 
+import com.android.build.gradle.LintPlugin
 import org.gradle.api.Project
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -13,6 +14,13 @@ class CodeQualityToolsPluginLintTest : CommonCodeQualityToolsTest() {
 
   @Test fun java() {
     javaProjects.forEach { project ->
+      assertEquals(true, project.addLint(defaultExtensions()))
+    }
+  }
+
+  @Test fun javaLintAlreadyApplied() {
+    javaProjects.forEach { project ->
+      project.plugins.apply(LintPlugin::class.java)
       assertEquals(true, project.addLint(defaultExtensions()))
     }
   }
