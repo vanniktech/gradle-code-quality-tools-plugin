@@ -54,10 +54,10 @@ class CodeQualityToolsPlugin : Plugin<Project> {
   }
 }
 
-fun hasLintPlugin(): Boolean = try {
+private fun hasLintPluginOnClassPath(): Boolean = try {
   Class.forName("com.android.build.gradle.LintPlugin")
   true
-} catch (ignored: ClassNotFoundException) {
+} catch (_: ClassNotFoundException) {
   false
 }
 
@@ -147,15 +147,15 @@ fun Project.addCheckstyle(rootProject: Project, extension: CodeQualityToolsPlugi
 fun Project.addLint(extension: CodeQualityToolsPluginExtension): Boolean {
   val isNotIgnored = !shouldIgnore(extension)
   val isEnabled = extension.lint.enabled
-  val isJavaProject = isJavaProject()
 
   if (isNotIgnored && isEnabled) {
     val lintOptions = when {
+      plugins.hasPlugin("com.android.lint") -> extensions.getByType(Lint::class.java)
       plugins.hasPlugin("com.android.application") -> extensions.getByType(ApplicationExtension::class.java).lint
       plugins.hasPlugin("com.android.library") -> extensions.getByType(LibraryExtension::class.java).lint
       plugins.hasPlugin("com.android.test") -> extensions.getByType(TestExtension::class.java).lint
       plugins.hasPlugin("com.android.kotlin.multiplatform.library") -> extensions.getByType(KotlinMultiplatformExtension::class.java).extensions.getByType(KotlinMultiplatformAndroidLibraryTarget::class.java).lint
-      isJavaProject && hasLintPlugin() -> {
+      isJavaProject() && hasLintPluginOnClassPath() -> {
         plugins.apply(LintPlugin::class.java)
         extensions.getByType(Lint::class.java)
       }
